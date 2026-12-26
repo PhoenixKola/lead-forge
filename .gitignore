@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+data/*.db
+data/*.db-*
+data/backups/
+scraper-data/
+.DS_Store
+.env

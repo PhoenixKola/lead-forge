@@ -1,0 +1,13 @@
+services:
+  scraper:
+    image: gosom/google-maps-scraper:latest
+    container_name: leadforge-scraper
+    restart: unless-stopped
+    environment:
+      DISABLE_TELEMETRY: "1"
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./scraper-data:/gmapsdata
+    # The scraper defaults to a single browser tab; -c is what lets one job search several keywords at once.
+    command: ["-web", "-data-folder", "/gmapsdata", "-c", "${SCRAPER_CONCURRENCY:-4}"]
